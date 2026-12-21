@@ -3,11 +3,10 @@ Tests unitarios de CADMUS.
 Ejecutar con: pytest tests/ -v
 """
 
-import pytest
 import numpy as np
+import pytest
 from qiskit import QuantumCircuit
 from qiskit_aer import AerSimulator
-
 
 # ── Fixtures ───────────────────────────────────────────────────────────
 
@@ -177,7 +176,9 @@ class TestAdaptiveEncoder:
         encoder = AdaptiveEncoder(simple_noise_map)
         encoded = encoder.encode(qc)
 
-        measure_ops = [inst for inst in encoded.data if inst.operation.name == "measure"]
+        measure_ops = [
+            inst for inst in encoded.data if inst.operation.name == "measure"
+        ]
         # Only the syndrome ancilla measurement(s) should be present yet.
         assert len(measure_ops) == encoder.n_syndrome_bits
         assert encoder._pending_measurements is not None
@@ -209,8 +210,8 @@ class TestAdaptiveEncoder:
 class TestMidCircuitCorrector:
 
     def test_skips_without_encoder(self, bell_circuit, simple_noise_map):
-        from cadmus.encoder.adaptive_encoder import AdaptiveEncoder
         from cadmus.correction.mid_circuit import MidCircuitCorrector
+        from cadmus.encoder.adaptive_encoder import AdaptiveEncoder
         qc = bell_circuit.copy()
         encoder = AdaptiveEncoder(simple_noise_map)
         encoded = encoder.encode(qc)
@@ -218,15 +219,17 @@ class TestMidCircuitCorrector:
         assert corrected is encoded
 
     def test_inserts_branches_for_complete_chain(self):
-        from cadmus.encoder.adaptive_encoder import AdaptiveEncoder
         from cadmus.correction.mid_circuit import MidCircuitCorrector
+        from cadmus.encoder.adaptive_encoder import AdaptiveEncoder
         qc = QuantumCircuit(3, 3)
         qc.h(0)
         qc.cx(0, 1)
         qc.cx(1, 2)
         qc.measure([0, 1, 2], [0, 1, 2])
 
-        noise_map = {(0, 1): 0.02, (1, 2): 0.02, (0,): 0.0003, (1,): 0.0003, (2,): 0.0003}
+        noise_map = {
+            (0, 1): 0.02, (1, 2): 0.02, (0,): 0.0003, (1,): 0.0003, (2,): 0.0003
+        }
         encoder = AdaptiveEncoder(noise_map)
         encoded = encoder.encode(qc)
         assert encoder.pairs_order == [(0, 1), (1, 2)]
@@ -237,8 +240,8 @@ class TestMidCircuitCorrector:
         assert n_ops_after > n_ops_before
 
     def test_skips_incomplete_chain(self):
-        from cadmus.encoder.adaptive_encoder import AdaptiveEncoder
         from cadmus.correction.mid_circuit import MidCircuitCorrector
+        from cadmus.encoder.adaptive_encoder import AdaptiveEncoder
         qc = QuantumCircuit(3, 3)
         qc.h(0)
         qc.cx(0, 2)  # not adjacent -- pair (0,2), not a complete chain
@@ -320,7 +323,6 @@ class TestHybridDecoder:
         """3 data qubits / 2 checks: a flip on the *middle* qubit should
         fire both checks and be localized to qubit 1, not 0 or 2."""
         from cadmus.decoder.hybrid_decoder import build_chain_matching
-        import numpy as np
         matching = build_chain_matching(3)
         assert list(matching.decode(np.array([0, 0]))) == [0, 0, 0]
         assert list(matching.decode(np.array([1, 1]))) == [0, 1, 0]

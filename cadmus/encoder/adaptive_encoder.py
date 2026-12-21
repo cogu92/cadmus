@@ -16,10 +16,8 @@ with adaptive distance per region.
 from __future__ import annotations
 
 import logging
-from typing import Optional
 
-import numpy as np
-from qiskit import QuantumCircuit, QuantumRegister, ClassicalRegister
+from qiskit import ClassicalRegister, QuantumCircuit, QuantumRegister
 
 logger = logging.getLogger(__name__)
 
@@ -153,7 +151,9 @@ class AdaptiveEncoder:
                 encoded.reset(anc_reg[anc_idx])
                 anc_idx += 1
 
-        self._pending_measurements = (measurement_instructions, data_reg, clbit_map, circuit)
+        self._pending_measurements = (
+            measurement_instructions, data_reg, clbit_map, circuit
+        )
         logger.info("Encoding complete (measurement deferred). Total qubits: %d",
                     encoded.num_qubits)
         return encoded
@@ -168,7 +168,9 @@ class AdaptiveEncoder:
         """
         if not getattr(self, "_pending_measurements", None):
             return encoded_circuit
-        measurement_instructions, data_reg, clbit_map, original_circuit = self._pending_measurements
+        (
+            measurement_instructions, data_reg, clbit_map, original_circuit
+        ) = self._pending_measurements
         for inst in measurement_instructions:
             data_qubits = [
                 data_reg[original_circuit.find_bit(q).index] for q in inst.qubits

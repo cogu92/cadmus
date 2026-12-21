@@ -14,7 +14,7 @@ import logging
 from typing import Optional
 
 import numpy as np
-from qiskit import QuantumCircuit, transpile
+from qiskit import QuantumCircuit
 from qiskit_aer import AerSimulator
 
 from cadmus.utils.executor import execute_circuit
@@ -47,8 +47,6 @@ class ReadoutCorrector:
         -------
         np.ndarray of shape (2^n, 2^n)
         """
-        from qiskit import QuantumCircuit
-        from qiskit.quantum_info import Statevector
 
         n = n_qubits
         dim = 2 ** n

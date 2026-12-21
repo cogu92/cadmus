@@ -162,7 +162,6 @@ class SyndromeDriftDetector:
         # Build Q over same keys as baseline, plus new keys
         all_keys = list(set(self._baseline_keys) | set(counts.keys()))
         n_baseline = self.baseline_window
-        n_current = len(current_samples)
 
         # Baseline counts (unnormalized)
         p_counts = np.array(
@@ -175,8 +174,10 @@ class SyndromeDriftDetector:
             [counts.get(k, 0) for k in all_keys], dtype=float
         )
 
-        p = np.clip(p_counts, _EPSILON, None); p /= p.sum()
-        q = np.clip(q_counts, _EPSILON, None); q /= q.sum()
+        p = np.clip(p_counts, _EPSILON, None)
+        p /= p.sum()
+        q = np.clip(q_counts, _EPSILON, None)
+        q /= q.sum()
 
         m = 0.5 * (p + q)
         js = 0.5 * np.sum(p * np.log(p / m)) + 0.5 * np.sum(q * np.log(q / m))
