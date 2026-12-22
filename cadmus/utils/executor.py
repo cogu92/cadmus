@@ -103,7 +103,9 @@ def _run(circuit: QuantumCircuit, backend, shots: int) -> Tuple[dict, list]:
     return counts, memory
 
 
-def _run_on_ibm_backend(circuit: QuantumCircuit, backend, shots: int) -> Tuple[dict, list]:
+def _run_on_ibm_backend(
+    circuit: QuantumCircuit, backend, shots: int
+) -> Tuple[dict, list]:
     """
     Execute on a real IBM Quantum backend via the SamplerV2 primitive.
 

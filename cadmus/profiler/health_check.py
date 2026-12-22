@@ -17,7 +17,6 @@ reported noise model to simulate.
 from __future__ import annotations
 
 import logging
-from typing import Union
 
 import numpy as np
 from qiskit import QuantumCircuit, transpile
@@ -121,7 +120,6 @@ class CircuitHealthCheck:
         else:
             # Use noise model gate errors
             p_success = 1.0
-            basis_gates = self._noise_model.basis_gates
             for inst in tc.data:
                 name = inst.operation.name
                 if name in ("barrier", "measure", "reset"):

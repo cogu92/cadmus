@@ -29,7 +29,7 @@ class CADMUSResult:
 
     def summary(self) -> str:
         lines = [
-            f"CADMUS Result",
+            "CADMUS Result",
             f"  Viability score : {self.viability_score:.3f}",
             f"  Layers applied  : {', '.join(self.layers_applied)}",
             f"  Syndrome entries: {len(self.syndrome_log)}",
@@ -103,13 +103,13 @@ class CADMUS:
         -------
         CADMUSResult
         """
-        from cadmus.profiler.health_check import CircuitHealthCheck
-        from cadmus.profiler.noise_profiler import NoiseProfiler
-        from cadmus.encoder.adaptive_encoder import AdaptiveEncoder
-        from cadmus.correction.readout import ReadoutCorrector
         from cadmus.correction.mid_circuit import MidCircuitCorrector
+        from cadmus.correction.readout import ReadoutCorrector
         from cadmus.decoder.hybrid_decoder import HybridDecoder
         from cadmus.drift.detector import SyndromeDriftDetector
+        from cadmus.encoder.adaptive_encoder import AdaptiveEncoder
+        from cadmus.profiler.health_check import CircuitHealthCheck
+        from cadmus.profiler.noise_profiler import NoiseProfiler
         from cadmus.utils.executor import execute_circuit_per_shot
 
         syndrome_log = []
